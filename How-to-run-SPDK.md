@@ -11,10 +11,12 @@ apt-get install -y make linux-libc-dev pkg-config \
 2. Checkout my version of spdk:
 ```
 git clone https://github.com/keithalucas/spdk
+git checkout longhorn
 ```
 3. Configure and make:
 ```
 cd spdk
+git submodule update --init
 ./configure
 make
 ```
