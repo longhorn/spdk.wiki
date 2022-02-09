@@ -21,6 +21,8 @@ git submodule update --init
 make
 ```
 4. Run
+
+Before you run spdk, you need to run `./scripts/setup.sh`.  Then you can type:
 ```
 ./build/bin/spdk_tgt
 ```
