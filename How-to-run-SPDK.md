@@ -29,3 +29,22 @@ You can run multiple instances of SPDK on a single host by specifying different 
 ```
 ./build/bin/spdk_tgt -r /var/tmp/spdk2.sock
 ``` 
+5. Demo
+
+You need at least two nodes.  One or more remote replica nodes and one local replica node.  On the remote replica nodes.
+
+> 1. Get https://github.com/keithalucas/spdk_replica_start on each remote replica node.
+> 2. Each replica node on equinix metal has `/dev/sda` available so that code uses it.  If `/dev/sda` isn't available, choose something else or make a file greater than 10GB on each node and change the code to use that.
+> 3. Compile build with `go build`
+> 4. Run `./build/bin/spdk_tgt` on each replica node.  I run it in `screen`.
+> 5. Run `./spdk_replica_start <ip of node>`
+
+On the local replica node:
+
+> 1. Get https://github.com/keithalucas/spdk_volume_start
+> 2. Each replica node on equinix metal has `/dev/sda` available so that code uses it.  If `/dev/sda` isn't available, choose something else or make a file greater than 10GB on each node and change the code to use that.
+> 3. Compile build with `go build`
+> 4. Run `./build/bin/spdk_tgt` on each replica node.  I run it in `screen`.
+> 5. Run `./spdk_replica_start <remote node ip 1> <remote node ip 2>`
+
+
