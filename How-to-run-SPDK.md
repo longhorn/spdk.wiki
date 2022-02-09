@@ -46,5 +46,14 @@ On the local replica node:
 > 3. Compile build with `go build`
 > 4. Run `./build/bin/spdk_tgt` on each replica node.  I run it in `screen`.
 > 5. Run `./spdk_replica_start <remote node ip 1> <remote node ip 2>`
+> 6. Discover the NVMe-OF target with `nvme discover -t tcp -a 127.0.0.1 -s 4420`
+> 7. Connect the NVMe-OF target with `nvme connect -t tcp -a 127.0.0.1 -s 4420 -n nqn.2021-12.io.longhorn.volume:demo`
+> 8. Find the device file with `nvme list`
+> 9. Format and use the device file:
+```
+mkfs.ext4 /dev/nvme0n1
+mount /dev/nvme0n1 /mnt
+```
+
 
 
